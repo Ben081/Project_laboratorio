@@ -383,12 +383,12 @@ export default {
               </div>
 
               <!-- Botón de debug -->
-              <div class="mt-4 text-center">
+              <!-- <div class="mt-4 text-center">
                 <button @click="toggleDebug"
                         class="text-xs bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded transition-colors">
                   {{ showDebug ? 'Ocultar' : 'Mostrar' }} Debug
                 </button>
-              </div>
+              </div> -->
             </div>
 
             <!-- Panel de Asistencias -->

@@ -1,14 +1,14 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);">
+<div class="min-h-screen flex items-center justify-center" style=" background: linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 23%, rgba(8, 57, 136, 1) 40%, rgba(7, 80, 153, 1) 62%, rgba(3, 163, 212, 1) 86%, rgba(0, 212, 255, 0.78) 100%);">
     <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-600">
       <!-- Título -->
-      <h1 class="text-2xl font-bold text-white mb-6 text-center">Iniciar sesión</h1>
+      <h1 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 text-center">Iniciar sesión</h1>
 
       <!-- Pregunta -->
-      <p class="text-slate-300 text-center mb-4">¿Aún no tienes una cuenta?</p>
+      <p class="text-slate-300 text-center mb-3 sm:mb-4 text-sm sm:text-base">¿Aún no tienes una cuenta?</p>
 
       <!-- Botón de registro -->
-      <a href="/registro" class="btn-register w-full text-center block mb-6">
+      <a href="/registro" class="btn-register w-full text-center block mb-4 sm:mb-6 text-sm sm:text-base">
         REGÍSTRATE AQUÍ
       </a>
 
@@ -29,9 +29,9 @@
       </a>
 
       <!-- Enlace de ayuda -->
-      <p class="text-slate-400 text-sm text-center mt-6">
+      <!-- <p class="text-slate-400 text-sm text-center mt-6">
         ¿Necesitas ayuda? <a href="#" class="text-cyan-400 hover:text-cyan-300 underline">Mira esta guía.</a>
-      </p>
+      </p> -->
     </div>
   </div>
 </template>

@@ -20,7 +20,7 @@ class User extends Authenticatable
         'avatar', //FOTO EXTRAIDA DE GOOGLE
         'google_id',// Para almacenar el ID de Google
         'tipo',
-        'activo',
+        'activo',//boleas(true=activo y False=inactivo)
     ];
 
     public function estudiante()

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CodigoQr;
+use App\Models\Codigoqr;
 use App\Models\Asistencia;
 use App\Models\User;
 use Illuminate\Http\Request;

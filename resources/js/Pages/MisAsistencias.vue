@@ -31,6 +31,7 @@
               <div class="ml-4">
                 <dt class="text-sm font-medium text-gray-500 truncate">Total</dt>
                 <dd class="text-lg font-medium text-gray-900">{{ estadisticas.total_asistencias }}</dd>
+
               </div>
             </div>
           </div>
@@ -79,14 +80,13 @@
         </div>
 
         <!-- Tabla de Asistencias -->
-        <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
+        <!-- <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
           <div class="p-6">
             <div class="flex justify-between items-center mb-4">
               <h3 class="text-lg font-medium text-gray-900">
                 Historial Detallado
               </h3>
 
-              <!-- Filtros -->
               <div class="flex space-x-2">
                 <select v-model="filtroTipo"
                         @change="aplicarFiltros"
@@ -103,7 +103,6 @@
               </div>
             </div>
 
-            <!-- Lista de asistencias -->
             <div v-if="asistenciasFiltradas.length === 0"
                  class="text-center py-12">
               <div class="text-gray-400 text-6xl mb-4">📋</div>
@@ -114,7 +113,6 @@
             </div>
 
             <div v-else class="overflow-hidden">
-              <!-- Vista de escritorio -->
               <div class="hidden md:block overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                   <thead class="bg-gray-50">
@@ -165,7 +163,6 @@
                 </table>
               </div>
 
-              <!-- Vista móvil -->
               <div class="md:hidden space-y-4">
                 <div v-for="asistencia in asistenciasFiltradas"
                      :key="asistencia.id"
@@ -197,7 +194,6 @@
               </div>
             </div>
 
-            <!-- Paginación -->
             <div v-if="pagination.last_page > 1" class="mt-6 flex items-center justify-between">
               <div class="text-sm text-gray-700">
                 Mostrando página {{ pagination.current_page }} de {{ pagination.last_page }}
@@ -223,7 +219,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
     </main>
   </div>
@@ -235,7 +231,7 @@ import { ref, computed } from 'vue';
 
 export default {
   props: {
-    asistencias: Object, // Datos paginados
+    asistencias: Object,
     estadisticas: Object,
     pagination: Object,
   },

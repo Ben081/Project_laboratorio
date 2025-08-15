@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
-use App\Models\CodigoQr;
+use App\Models\Codigoqr;
 use App\Models\Asistencia;
 use App\Models\User;
 use Carbon\Carbon;
@@ -50,7 +50,7 @@ class AsistenciaController extends Controller
             }
 
             // ✅ PASO 3: Buscar y validar el QR
-            $codigoQr = CodigoQr::where('token', $token)
+            $codigoQr = Codigoqr::where('token', $token)
                 ->where('activo', true)
                 ->first();
 

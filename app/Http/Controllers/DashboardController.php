@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Log;
 use App\Models\User;
-use App\Models\CodigoQr;
+use App\Models\Codigoqr;
 use App\Models\Asistencia;
 use Carbon\Carbon;
 
@@ -57,6 +57,15 @@ class DashboardController extends Controller
                     Log::info('📊 Datos de asistencias cargadas');
                 }
                 break;
+                /* case 'mis-asistencias':
+                if (in_array($user->tipo, [1, 2])) { // Estudiantes y externos
+                    $datosAsistencias = $this->getDatosAsistencias($user, $request);
+                    $data['asistencias'] = $datosAsistencias['asistencias'];     // ← Componente espera 'asistencias'
+                    $data['estadisticas'] = $datosAsistencias['estadisticas'];   // ← Componente espera 'estadisticas'
+                    $data['pagination'] = $datosAsistencias['pagination'];       // ← Componente espera 'pagination'
+                    Log::info('📊 Datos de asistencias cargadas');
+                }
+                break; */
         }
 
         // Si hay datos específicos en la URL, los incluimos (para casos como ver QR específico)
@@ -445,6 +454,15 @@ class DashboardController extends Controller
             return [
                 'id' => $usuario->id,
                 'name' => $usuario->name,
+                //ESTOY AGREGANDO :
+                'apellido_paterno' => $usuario->apellido_paterno,
+                'apellido_materno' => $usuario->apellido_materno,
+                'nombre_completo' => trim($usuario->name . ' ' . $usuario->apellido_paterno . ' ' . $usuario->apellido_materno),
+
+                'activo' => $usuario->activo == '1' || $usuario->activo === true, // Convertir string '1' a boolean
+                'created_at_formatted' => $usuario->created_at->format('d/m/Y'), // Fecha solo
+
+                //
                 'email' => $usuario->email,
                 'tipo' => $usuario->tipo,
                 'tipo_texto' => $this->getTipoUsuarioTexto($usuario->tipo),
@@ -547,6 +565,48 @@ class DashboardController extends Controller
     } */
 
     private function getDatosAsistencias($user, $request)
+{
+    $perPage = 10;
+
+    // Obtener asistencias paginadas con relaciones
+    $asistencias = Asistencia::with(['codigoQr.encargado']) // ← CORRECCIÓN: usar 'encargado'
+        ->where('id_user', $user->id)
+        ->orderBy('marcado', 'desc')
+        ->paginate($perPage);
+
+    // Calcular estadísticas
+    $estadisticas = [
+        'total_asistencias' => Asistencia::where('id_user', $user->id)->count(),
+        'entradas' => Asistencia::where('id_user', $user->id)->where('tipo_marcado', 1)->count(),
+        'salidas' => Asistencia::where('id_user', $user->id)->where('tipo_marcado', 2)->count(),
+        'este_mes' => Asistencia::where('id_user', $user->id)->delMesActual()->count(),
+    ];
+
+    // Formatear datos para el componente Vue
+    $asistencias->getCollection()->transform(function ($asistencia) {
+        return [
+            'id' => $asistencia->id,
+            'fecha' => $asistencia->fecha,
+            'hora' => $asistencia->hora,
+            'tipo_texto' => $asistencia->tipo_marcado_texto,
+            'estado_texto' => $asistencia->estado_texto,
+            'encargado' => $asistencia->codigoQr->encargado->name ?? 'No disponible', // ← CORRECCIÓN: codigoQr y encargado
+        ];
+    });
+
+    return [
+        'asistencias' => $asistencias,
+        'estadisticas' => $estadisticas,
+        'pagination' => [
+            'current_page' => $asistencias->currentPage(),
+            'last_page' => $asistencias->lastPage(),
+            'per_page' => $asistencias->perPage(),
+            'total' => $asistencias->total(),
+        ]
+    ];
+}
+
+    /* private function getDatosAsistencias($user, $request)
     {
         $perPage = 10;
         $page = $request->get('page', 1);
@@ -580,7 +640,7 @@ class DashboardController extends Controller
                 'to' => $asistencias->lastItem(),
             ]
         ];
-    }
+    } */
 
     private function getTipoUsuarioTexto($tipo)
     {

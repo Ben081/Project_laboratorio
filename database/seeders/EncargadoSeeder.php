@@ -14,6 +14,7 @@ public function run(): void
     {
         // Lista de emails de encargados
         $encargados = [
+              '2019110501@udh.edu.pe',
               '2019110465@udh.edu.pe',
             // Agregar más emails según necesites
         ];
