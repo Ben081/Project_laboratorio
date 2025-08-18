@@ -63,7 +63,7 @@ class Asistencia extends Model
      * Relación con el modelo CodigoQr
      * Una asistencia pertenece a un código QR
      */
-    public function codigoQr(): BelongsTo
+    public function codigoqr(): BelongsTo
     {
         return $this->belongsTo(CodigoQr::class, 'id_codigoqr');
     }
